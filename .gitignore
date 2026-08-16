@@ -1,8 +1,10 @@
 __pycache__/
 *.pyc
 .env
-runs/*.json
-runs/*.out
-runs/*.err
+runs/
 .idea/
 .vscode/
+.venv/
+venv/
+.pytest_cache/
+*.log

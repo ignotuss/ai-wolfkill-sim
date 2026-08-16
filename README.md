@@ -15,6 +15,26 @@
 
 需要 Python 3.10+。
 
+建议先在虚拟环境里安装依赖：
+
+```bash
+python -m venv .venv
+```
+
+Windows：
+
+```powershell
+.venv\Scripts\activate
+```
+
+macOS / Linux：
+
+```bash
+source .venv/bin/activate
+```
+
+然后安装依赖：
+
 ```bash
 pip install -r requirements.txt
 ```
