@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>狼人杀 AI 模拟器</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">狼</span>
+    <div class="brand-text">
+      <h1>狼人杀 AI 模拟器</h1>
+      <span class="brand-sub">Werewolf AI Simulator</span>
+    </div>
+    <span class="live-chip" id="liveChip">
+      <span class="live-dot"></span>
+      <span id="liveText">就绪</span>
+    </span>
+  </div>
+  <div class="controls">
+    <label class="field">
+      <span class="field-label">版型</span>
+      <select id="board">
+        <option value="wolf_king_12">狼王守卫</option>
+        <option value="fog_bell_12">雾隐钟鸣</option>
+      </select>
+    </label>
+    <label class="field">
+      <span class="field-label">模式</span>
+      <select id="mode">
+        <option value="random">随机 Agent</option>
+        <option value="llm">LLM Agent</option>
+      </select>
+    </label>
+    <label class="field">
+      <span class="field-label">模型</span>
+      <input id="model" class="model-input" placeholder="模型" autocomplete="off">
+    </label>
+    <button id="btnStart" class="btn primary" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor" stroke="none"/></svg>
+      <span>开始</span>
+    </button>
+    <button id="btnStep" class="btn" type="button" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4" fill="currentColor" stroke="none"/><line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>下一步</span>
+    </button>
+    <button id="btnAuto" class="btn" type="button" disabled>
+      <svg id="autoIcon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor" stroke="none"/></svg>
+      <span id="autoText">自动</span>
+    </button>
+    <button id="btnReset" class="btn icon-only" type="button" title="重置">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="stage">
+  <section class="table-panel">
+    <div class="panel-head">
+      <div class="chips">
+        <span class="chip" id="chipRound">轮次 --</span>
+        <span class="chip" id="chipSheriff">警长 --</span>
+        <span class="chip" id="chipBell">钟鸣 --</span>
+      </div>
+      <span class="phase-chip" id="chipPhase">等待开局</span>
+    </div>
+    <div class="table-wrap">
+      <div class="table" id="table">
+        <div class="table-center">
+          <svg class="center-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="center-title">狼王守卫局</span>
+          <span class="center-sub">12 人局</span>
+        </div>
+      </div>
+      <div class="winner-banner hidden" id="winnerBanner">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="4" y1="22" x2="4" y2="15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span id="winnerText">游戏结束</span>
+      </div>
+    </div>
+    <div class="status-strip" id="statusStrip">尚未开始</div>
+  </section>
+
+  <aside class="side-panel">
+    <div class="phase-card">
+      <div class="phase-icon" id="phaseIcon"></div>
+      <div class="phase-info">
+        <div class="phase-label" id="phaseLabel">等待开局</div>
+        <div class="phase-meta" id="phaseMeta">--</div>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-tab="events" type="button">事件</button>
+      <button class="tab" data-tab="speech" type="button">发言</button>
+      <button class="tab" data-tab="runs" type="button">回放</button>
+    </div>
+    <div class="tab-content">
+      <div class="feed active" id="events"></div>
+      <div class="feed" id="speech"></div>
+      <div class="feed" id="runs"></div>
+    </div>
+  </aside>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
